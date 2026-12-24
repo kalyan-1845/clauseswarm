@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseSwarm — Stateful Cross-Document Legal Audit Engine</title>
+  <meta name="description" content="Fixes the dead cross-reference graph in irys-stateful-swarms with canonical claim linking, calibrated confidence, and live contradiction detection across AI coding agent terms and India DPDP Rules 2025." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <circle cx="7" cy="8" r="3.2" fill="#38bdf8"/>
+            <circle cx="21" cy="7" r="3.2" fill="#34d399"/>
+            <circle cx="14" cy="21" r="3.5" fill="#fb7185"/>
+            <path d="M9.8 9.2L12.6 18.2M18.4 9.1L15.4 18.2M10.2 7.8L17.8 7.2" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">ClauseSwarm</span>
+          <span class="brand-tag">Built on irys-stateful-swarms</span>
+        </div>
+      </div>
+
+      <nav class="header-links" aria-label="External links">
+        <span id="runtimeBadge" class="runtime-badge">Loading snapshot…</span>
+        <a href="https://github.com/kalyan-1845/clauseswarm" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+        <a href="https://github.com/dl1683/irys-stateful-swarms" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Upstream Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">IRYS Prove &amp; Build 2026 &nbsp;·&nbsp; Challenge 02 Open-Source Engineering</div>
+      <h1>Turning the <span class="gradient-text">Dead Cross-Ref Graph</span> Into a Live Legal Audit Engine</h1>
+      <p class="hero-sub">
+        In upstream <code>FAILURE_ANALYSIS.md</code> (§47 &amp; §136), <strong>0 / 27,549</strong> blackboard entries carried cross-document links, and confidence sat flat at 0.9–1.0 (§170).
+        <strong>ClauseSwarm</strong> adds a canonical claim registry, contradiction linker, and epistemic calibrator—benchmarked live on <strong>GitHub Copilot, Cursor, Windsurf, Claude Code &amp; India DPDP Rules 2025</strong>.
+      </p>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <article class="kpi-card">
+          <div class="kpi-label">Cross-Ref Edges</div>
+          <div class="kpi-value" id="kpiEdges">—</div>
+          <div class="kpi-delta" id="kpiEdgesDelta">Vanilla: 0 edges</div>
+        </article>
+        <article class="kpi-card accent-red">
+          <div class="kpi-label">Contradictions Flagged</div>
+          <div class="kpi-value" id="kpiContradicts">—</div>
+          <div class="kpi-delta" id="kpiDisputedDelta">Disputed entries: —</div>
+        </article>
+        <article class="kpi-card accent-violet">
+          <div class="kpi-label">Confidence Spread (σ)</div>
+          <div class="kpi-value" id="kpiStdev">—</div>
+          <div class="kpi-delta" id="kpiConfDelta">Vanilla σ: 0.000 (flat 0.95)</div>
+        </article>
+        <article class="kpi-card accent-emerald">
+          <div class="kpi-label">Est. Token Reduction</div>
+          <div class="kpi-value" id="kpiSavings">—</div>
+          <div class="kpi-delta" id="kpiCostDelta">Read-once vs 10-turn re-read</div>
+        </article>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="Dashboard views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="graph">Cross-Ref Graph</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="benchmark">Before vs After</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="matrix">DPDP Compliance Matrix</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sandbox">Live Audit Sandbox</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="patches">Upstream Fixes</button>
+    </div>
+
+    <!-- TAB 1: GRAPH -->
+    <section id="tab-graph" class="tab-panel active" role="tabpanel">
+      <div class="panel-toolbar">
+        <div class="filter-group" aria-label="Filter graph edges">
+          <button class="chip active" data-filter="all">All Edges</button>
+          <button class="chip chip-red" data-filter="contradicts">Contradicts</button>
+          <button class="chip chip-emerald" data-filter="supports">Supports</button>
+          <button class="chip chip-amber" data-filter="supersedes">Supersedes</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot red"></i> Contradicts</span>
+          <span><i class="dot emerald"></i> Supports</span>
+          <span><i class="dot amber"></i> Supersedes</span>
+          <span><i class="dot disputed"></i> Disputed Node</span>
+        </div>
+      </div>
+
+      <div class="graph-layout">
+        <div class="glass-card graph-canvas-wrap">
+          <svg id="graphSvg" viewBox="0 0 980 560" role="img" aria-label="Interactive cross-document blackboard graph"></svg>
+          <p class="canvas-hint">Click any node to inspect verbatim source clause, calibration rationale, and cross-document links.</p>
+        </div>
+
+        <aside class="glass-card inspector-panel" id="inspectorPanel">
+          <div class="inspector-empty">
+            <h3>Clause Inspector</h3>
+            <p>Select a node in the blackboard graph—or pick a conflict below—to inspect the exact legal excerpts, source authority score, and contradiction edge.</p>
+          </div>
+          <div id="inspectorContent" hidden></div>
+        </aside>
+      </div>
+
+      <div class="glass-card conflicts-list-card">
+        <div class="section-head">
+          <h2>Discovered Cross-Document Links</h2>
+          <span class="badge" id="linksCountBadge">0 links</span>
+        </div>
+        <div class="conflict-cards" id="conflictCards"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BENCHMARK -->
+    <section id="tab-benchmark" class="tab-panel" role="tabpanel" hidden>
+      <div class="two-col">
+        <div class="glass-card">
+          <h2>Vanilla Swarm vs ClauseSwarm</h2>
+          <p class="muted">Identical 5-document primary-source legal corpus executed sequentially through the patched <code>Blackboard</code> state machine.</p>
+          <div class="table-wrap">
+            <table class="data-table" id="benchmarkTable">
+              <thead>
+                <tr><th>Metric</th><th>Vanilla Baseline</th><th>ClauseSwarm</th><th>Delta</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h2>Epistemic Confidence Calibration</h2>
+          <p class="muted">Fixes §170: moves entries off the flat <code>0.95</code> spike so statutory mandates, vendor clauses, and mutable external URLs separate cleanly.</p>
+          <svg id="histogramSvg" viewBox="0 0 460 230" role="img" aria-label="Confidence calibration histogram"></svg>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="glass-card">
+          <h2>Findings by Named Legal Rule</h2>
+          <div id="ruleBars" class="bar-list"></div>
+        </div>
+        <div class="glass-card">
+          <h2>Stateful Read-Once Cost Model</h2>
+          <p class="muted" id="costDisclaimer">Heuristic estimate (chars ÷ 4, $3/$15 per MTok reference rate) across 10 multi-document audit queries.</p>
+          <div id="costVisual" class="cost-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MATRIX -->
+    <section id="tab-matrix" class="tab-panel" role="tabpanel" hidden>
+      <div class="glass-card">
+        <div class="section-head">
+          <h2>The Stateless Liability Trap — Verified 2026 Comparison Matrix</h2>
+          <span class="badge badge-warn">Not legal advice · Research audit</span>
+        </div>
+        <p class="muted">Key conflicts discovered across primary official clauses (effective March 5, 2026 GitHub transition; November 13, 2025 India DPDP Rules notification, core deadline May 13, 2027).</p>
+        <div class="table-wrap">
+          <table class="data-table matrix-table">
+            <thead>
+              <tr>
+                <th>Platform / Law</th>
+                <th>Default Training Posture</th>
+                <th>ZDR &amp; Hidden Carve-Outs</th>
+                <th>IP Indemnification Reality</th>
+                <th>DPDP Rule 8(3) &amp; 7(2) Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GitHub Copilot</strong><br /><span class="sub">gh.io/terms (Mar 5, 2026)</span></td>
+                <td><span class="pill pill-emerald">No</span> on Business/Ent.<br /><span class="pill pill-amber">Opt-out</span> on Free/Pro.</td>
+                <td>OpenAI/Azure: ZDR. <strong>Anthropic route:</strong> retained by default for safety classifiers unless ZDR approved. Metadata up to 2 yrs.</td>
+                <td><span class="pill pill-emerald">Strong CCC</span> on Biz/Ent — but depends on external mutable doc <code>aka.ms/AIfilters</code>.</td>
+                <td><span class="pill pill-amber">Partial</span> — must pair ZDR with local 365d audit log export &amp; filter lock.</td>
+              </tr>
+              <tr>
+                <td><strong>Cursor (Anysphere)</strong><br /><span class="sub">cursor.com/terms-of-service</span></td>
+                <td><span class="pill pill-emerald">No</span> with Privacy Mode.<br /><span class="pill pill-amber">Flagged/feedback</span> risks if off.</td>
+                <td>ZDR claimed — <strong>but</strong> abuse classifiers can store flagged prompts; transient encrypted backend cache; non-ZDR opt-in exists.</td>
+                <td><span class="pill pill-red">One-Way (§13)</span> — <em>you</em> indemnify Anysphere on Input IP; Enterprise needs custom terms.</td>
+                <td><span class="pill pill-red">Gap on lower tiers</span> — lacks SCIM &amp; full audit logs for 72h Rule 7(2) attribution.</td>
+              </tr>
+              <tr>
+                <td><strong>Windsurf (Cognition)</strong><br /><span class="sub">Platform Terms §3.3.1 / §9.1</span></td>
+                <td><span class="pill pill-red">Default Allows Training</span>.<br />Paid requires active Opt-Out (Teams = admin only).</td>
+                <td>ZDR enabled <em>after</em> Opt-Out; Free tier has <strong>no opt-out</strong>. Carves out abuse/AUP &amp; legal disclosures.</td>
+                <td><span class="pill pill-red">§9.1 Excludes Free</span>.<br />Paid tiers keep Cognition IP indemnity (custom for large enterprise).</td>
+                <td><span class="pill pill-amber">Verify Admin Lock</span> — shadow-IT free accounts breach training &amp; audit rules.</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code (Anthropic)</strong><br /><span class="sub">Commercial Terms</span></td>
+                <td><span class="pill pill-emerald">No Training</span> on Commercial, API, Team, Ent, Bedrock, Vertex.</td>
+                <td>Commercial default is <strong>30-day retention</strong> — ZDR needs separate approval. Safety classifier results still carved out.</td>
+                <td><span class="pill pill-emerald">Commercial IP Defense</span> (strongest via AWS Bedrock / GCP Vertex hyperscaler terms).</td>
+                <td><span class="pill pill-emerald">Best via Bedrock/Vertex</span> — inherits cloud audit logs for 365d + 72h reporting.</td>
+              </tr>
+              <tr>
+                <td><strong>India DPDP Rules 2025</strong><br /><span class="sub">MeitY (May 13, 2027 deadline)</span></td>
+                <td>Processor accountability stays with Data Fiduciary.</td>
+                <td><strong>Rule 8(3):</strong> Minimum <strong>365-day</strong> retention of personal data, traffic &amp; processing logs (incl. processors), then erase.</td>
+                <td>Algorithmic due diligence &amp; DPIAs required for Significant Data Fiduciaries (Rule 13).</td>
+                <td><strong>Rule 7(2)(b):</strong> 72h breach report to DPBI with root cause &amp; actor. <strong>Rule 15:</strong> Blacklist cross-border model.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SANDBOX -->
+    <section id="tab-sandbox" class="tab-panel" role="tabpanel" hidden>
+      <div class="glass-card">
+        <div class="section-head">
+          <h2>Live Cross-Document Conflict Sandbox</h2>
+          <button id="loadPresetBtn" class="btn btn-outline">Load DPDP vs ZDR Preset</button>
+        </div>
+        <p class="muted">Paste any two vendor policies, DPAs, or statutory excerpts below. Runs in-browser deterministically (zero API key required), or routes to <code>POST /api/analyze</code> when FastAPI is running locally.</p>
+
+        <div class="sandbox-grid">
+          <div>
+            <label for="docAName">Document A Title</label>
+            <input id="docAName" type="text" value="vendor_ai_policy.md" />
+            <label for="docAText">Document A Clauses</label>
+            <textarea id="docAText" rows="7" placeholder="Paste vendor ToS, privacy policy, or ZDR clauses..."></textarea>
+          </div>
+          <div>
+            <label for="docBName">Document B Title</label>
+            <input id="docBName" type="text" value="india_dpdp_excerpt.md" />
+            <label for="docBText">Document B Clauses</label>
+            <textarea id="docBText" rows="7" placeholder="Paste regulatory mandate, DPA addendum, or companion policy..."></textarea>
+          </div>
+        </div>
+
+        <div class="sandbox-actions">
+          <button id="runSandboxBtn" class="btn btn-primary">Run Cross-Ref Audit</button>
+          <span id="sandboxStatus" class="muted"></span>
+        </div>
+        <div id="sandboxResults" class="sandbox-results" hidden></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PATCHES -->
+    <section id="tab-patches" class="tab-panel" role="tabpanel" hidden>
+      <div class="patch-grid">
+        <article class="glass-card patch-card">
+          <span class="pill pill-red">FAILURE_ANALYSIS §47 &amp; §136</span>
+          <h3>Dead Cross-Reference Graph (0 / 27,549)</h3>
+          <p>Workers could never emit <code>supports</code>, <code>contradicts</code>, or <code>supersedes</code> edges because they never saw claims from companion documents.</p>
+          <p class="fix-line"><strong>Fix:</strong> <code>ClaimRegistry</code> in <code>src/clauseswarm/crossref.py</code> indexes canonical claims and links companion documents on ingest, firing real <code>CONFLICT:</code> entries and critical signals.</p>
+        </article>
+        <article class="glass-card patch-card">
+          <span class="pill pill-violet">FAILURE_ANALYSIS §170</span>
+          <h3>Flat 0.9–1.0 Confidence Clustering</h3>
+          <p>98.1% of entries scored ≥0.9, so the Blackboard's disputed threshold (<code>&lt;0.4</code>) never fired in practice.</p>
+          <p class="fix-line"><strong>Fix:</strong> <code>calibrate_confidence()</code> scores source authority, verbatim excerpt length, section anchor, carve-out ambiguity, and mutable external URL risk.</p>
+        </article>
+        <article class="glass-card patch-card">
+          <span class="pill pill-amber">src/swarm/blackboard.py:219</span>
+          <h3>Unindexed Staged Contradiction Entries</h3>
+          <p>Synthesized <code>CONFLICT:</code> entries were appended directly to <code>self.entries</code> without calling <code>self._index_entry(staged)</code>, breaking O(1) lookup consistency.</p>
+          <p class="fix-line"><strong>Fix:</strong> Patched in <code>irys_core/blackboard.py</code> and locked with unit test <code>test_staged_contradiction_entry_is_indexed</code>.</p>
+        </article>
+        <article class="glass-card patch-card">
+          <span class="pill pill-emerald">src/swarm/models.py:181 / mcp_redesign.md</span>
+          <h3>Missing <code>iteration_created</code> Serialization</h3>
+          <p><code>Signal.to_dict()</code> dropped <code>iteration_created</code> during JSON snapshots, blocking faithful MCP state persistence and signal-aging audits.</p>
+          <p class="fix-line"><strong>Fix:</strong> Restored in <code>irys_core/models.py</code> and verified by <code>test_signal_to_dict_includes_iteration_created</code>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built by <strong>Bhoompally Kalyan Reddy</strong> (<code>kalyan-1845</code>) for <strong>IRYS Presents Prove &amp; Build</strong> · MIT Licensed</p>
+      <p>Extends <a href="https://github.com/dl1683/irys-stateful-swarms" target="_blank" rel="noopener noreferrer">dl1683/irys-stateful-swarms</a> · Primary clauses curated for technical research (not legal advice).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

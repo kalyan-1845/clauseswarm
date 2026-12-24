@@ -1,0 +1,3560 @@
+{
+  "benchmark_title": "ClauseSwarm vs Vanilla Stateful Swarm \u2014 Cross-Document Legal Audit",
+  "upstream_reference": "https://github.com/dl1683/irys-stateful-swarms",
+  "upstream_failures_targeted": [
+    "FAILURE_ANALYSIS.md \u00a747 & \u00a7136: 0/27,549 cross-reference graph edges",
+    "FAILURE_ANALYSIS.md \u00a7170: Flat 0.9-1.0 confidence disables disputed detection",
+    "blackboard.py:219: Staged contradiction entries omitted from _entry_index",
+    "models.py:181 / mcp_redesign.md: Signal.to_dict() omitted iteration_created"
+  ],
+  "before_vanilla": {
+    "metrics": {
+      "total_entries": 30,
+      "claim_entries": 30,
+      "linked_entries": 0,
+      "crossref_coverage_pct": 0.0,
+      "support_edges": 0,
+      "contradict_edges": 0,
+      "supersede_edges": 0,
+      "total_edges": 0,
+      "disputed_entries": 0,
+      "conflict_nodes": 0,
+      "superseded_entries": 0,
+      "confidence_mean": 0.95,
+      "confidence_stdev": 0.0,
+      "confidence_min": 0.95,
+      "confidence_max": 0.95,
+      "open_signals": 0,
+      "addressed_signals": 0,
+      "signal_closure_pct": 0.0
+    },
+    "entries": [
+      {
+        "id": "e1",
+        "type": "observation",
+        "content": "[GitHub Copilot | agreement_version | transition] Terms superseded/migrated into updated umbrella agreement",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "GitHub Copilot \u2014 Official Legal Terms, Data Retention, ZDR & IP Indemnity Summary",
+          "evidence": "Source Type: Vendor Terms & Official Documentation (Curated Primary Excerpts) Vendor: GitHub, Inc. / Microsoft Corporation Last Verified: December 2026 Official URLs: - GitHub Customer Agreements: https://github.com/customer-terms - GitHub Generative AI Services Terms (effective "
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e2",
+        "type": "observation",
+        "content": "[GitHub Copilot | agreement_version | transition] Terms superseded/migrated into updated umbrella agreement",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "1. Agreement Transition (Effective March 5, 2026)",
+          "evidence": "Effective March 5, 2026, GitHub deprecated the standalone GitHub Copilot Product Specific Terms for new subscriptions and renewals. New agreements and renewals are governed by the broader GitHub Generative AI Services Terms (`gh.io/terms`), carrying over core commercial data prot"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e3",
+        "type": "observation",
+        "content": "[GitHub Copilot | model_training | default_or_free] Default allows training unless eligible tier explicitly opts out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "2. Model Training Policy (Tier Split)",
+          "evidence": "- **Copilot Individual / Free / Pro / Pro+:** Individual-tier plans operate under an opt-out model where prompts, completions, and telemetry may be used for product improvement and model training unless the user explicitly disables those settings."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e4",
+        "type": "observation",
+        "content": "[GitHub Copilot | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "evidence": "- **OpenAI / Azure-Hosted Models:** GitHub maintains a zero data retention (ZDR) agreement. Prompts and outputs are not stored for training or retained by OpenAI."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e5",
+        "type": "observation",
+        "content": "[GitHub Copilot | data_retention | default_or_carveout] Retains data/logs (~30d) via default window or classifier carve-out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "evidence": "- **Anthropic Claude Models Routed Through Copilot:** Prompts and outputs sent to certain third-party model providers (specifically Anthropic Claude models inside Copilot) may be retained by default for safety classifiers, unless eligible Copilot Business or Enterprise customers "
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e6",
+        "type": "observation",
+        "content": "[GitHub Copilot | data_retention | default_or_carveout] Retains data/logs (~730d) via default window or classifier carve-out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "evidence": "- **Engagement & Telemetry Metadata:** IDE code completion prompts/suggestions are not retained for training on commercial tiers, but engagement metadata and operational logs may be retained for up to 2 years."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e7",
+        "type": "observation",
+        "content": "[GitHub Copilot | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification & Copyright Commitment",
+          "evidence": "- **Scope:** Under the Microsoft Customer Copyright Commitment (CCC), GitHub/Microsoft provides IP defense and indemnification for eligible **Copilot Business and Enterprise** customers against third-party copyright infringement claims arising from Copilot Suggestions."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e8",
+        "type": "observation",
+        "content": "[Cursor | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+          "evidence": "- **Headline Commitment:** Cursor states that when Privacy Mode is enabled, it maintains Zero Data Retention (ZDR) agreements with AI model inference providers so providers do not permanently store or train on customer prompts and completions."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e9",
+        "type": "observation",
+        "content": "[Cursor | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+          "evidence": "- **Carve-Out #3 \u2014 Non-ZDR Model Opt-In:** Certain non-ZDR models may be selectable via explicit opt-in, bypassing ZDR protections if not restricted by org admin policy."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e10",
+        "type": "observation",
+        "content": "[Cursor | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "3. Intellectual Property (IP) Indemnification \u2014 One-Way Clause (\u00a713)",
+          "evidence": "- **Terms of Service Section 13 (Indemnity):** Cursor's standard Terms place indemnification **on the customer**, not Anysphere: \"To the fullest extent permitted by law, you are responsible for your use of the Service, and you will defend and indemnify Anysphere, its affiliates a"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "liability-trap"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e11",
+        "type": "observation",
+        "content": "[Cursor | breach_auditability | lower_tier_gap] Lacks centralized SCIM/audit logs required for fast incident attribution",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "4. Governance & Auditability",
+          "evidence": "Lower tiers lack centralized SCIM provisioning and comprehensive enterprise audit logs, increasing shadow-IT and incident-reconstruction risk during regulatory breach notifications."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "audit-log-gap",
+          "breach-72h"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e12",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | agreement_version | transition] Terms superseded/migrated into updated umbrella agreement",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "Following the acquisition of Codeium's Windsurf IDE ecosystem by Cognition AI, updated Platform Terms (Section 3.3.1 \u2014 *Use of Customer Data*) explicitly shifted the default posture to allow model training unless an eligible customer actively opts out:"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e13",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e14",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | model_training | paid_commercial] No training on customer prompts/code",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "training",
+          "privacy"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e15",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | model_training | default_or_free] Default allows training unless eligible tier explicitly opts out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e16",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | model_training | default_or_free] Default allows training unless eligible tier explicitly opts out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "2. Critical Tier & Governance Traps",
+          "evidence": "- **Free Tier Has No Opt-Out:** Free-tier users have no documented opt-out under Section 3.3.1; data processing defaults permit model training."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e17",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "2. Critical Tier & Governance Traps",
+          "evidence": "- **Individual Shadow-IT Trap:** Individual developers cannot guarantee Zero Data Retention on behalf of a Teams workspace, and developers using personal Free accounts expose proprietary codebases to training defaults."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e18",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "3. Zero Data Retention (ZDR) Carve-Outs",
+          "evidence": "Even after an eligible customer exercises the Opt-Out to enable Zero Data Retention with underlying model providers, platform terms carve out temporary retention or disclosure for: - Abuse detection and safety enforcement - Acceptable Use Policy (AUP) violation reviews - Legally "
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e19",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification (\u00a79.1)",
+          "evidence": "- **Free Tier Exclusion:** Section 9.1 excludes free-tier users \u2014 **zero IP infringement indemnification** is provided on non-paying plans."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "liability-trap"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e20",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification (\u00a79.1)",
+          "evidence": "- **Paid Tiers:** Paid tiers retain Cognition's IP infringement indemnification, subject to standard SaaS limitations and contractual conditions. Compared to hyperscaler commitments (Microsoft/GitHub CCC, AWS Bedrock, GCP Vertex), standalone IDE indemnification relies on custom n"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e21",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "Anthropic Claude Code \u2014 Commercial Terms, Default 30-Day Retention, ZDR & Indemnity",
+          "evidence": "Source Type: Vendor Commercial Terms & Official Documentation (Curated Primary Excerpts) Vendor: Anthropic, PBC Last Verified: December 2026 Official URLs: - Legal & Commercial Terms: https://www.anthropic.com/legal/commercial-terms - Claude Code Privacy & Data Handling: https://"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e22",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | default_or_carveout] Retains data/logs (~30d) via default window or classifier carve-out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "evidence": "- **Standard Commercial Default:** Commercial Claude Code and API deployments operate under standard commercial retention (30 days) by default \u2014 **not** Zero Data Retention."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e23",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "evidence": "- **Zero Data Retention (ZDR) Requires Separate Approval:** ZDR is NOT enabled by default when you sign up for a commercial API key or Claude Code. Eligible organizations must separately request and receive ZDR approval from Anthropic sales/account teams (or deploy via approved E"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e24",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "evidence": "- **Explicit ZDR Carve-Outs:** Even when ZDR is approved and configured, Anthropic does not store inputs/outputs at rest after returning the response *except* where required: 1. To comply with applicable law 2. To investigate or combat misuse, safety violations, or harm 3. Safety"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e25",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification",
+          "evidence": "- **Commercial Terms:** Anthropic's Commercial Terms include IP indemnification protections for paid/commercial users covering eligible third-party infringement claims arising from authorized use of services and generated outputs, subject to prompt notice, control of defense, com"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.95,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e26",
+        "type": "observation",
+        "content": "[India DPDP 2025 | data_retention | statutory_mandate] Mandatory minimum 365-day log retention (incl. Data Processors)",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+          "evidence": "> \"(3) Without prejudice to sub-rules (1) and (2), a Data Fiduciary shall retain, in respect of any processing of personal data undertaken by it or on its behalf by a Data Processor, such personal data, associated traffic data and other logs of the processing for a minimum period"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.95,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "retention",
+          "rule-8-3",
+          "statutory"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e27",
+        "type": "observation",
+        "content": "[India DPDP 2025 | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+          "evidence": "- **Direct Conflict With Vendor ZDR:** Vendors promising strict Zero Data Retention erase inputs/outputs immediately after inference. That creates a **Compliance Inversion Trap**: turning ON vendor ZDR can leave an Indian Data Fiduciary without the 1-year processing logs required"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.95,
+        "verified": true,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e28",
+        "type": "observation",
+        "content": "[India DPDP 2025 | breach_auditability | statutory_mandate] Mandatory 72-hour breach report with root cause & actor attribution",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "3. Rule 7(2) \u2014 Mandatory 72-Hour Personal Data Breach Notification (Verbatim)",
+          "evidence": "> \"(2) On becoming aware of any personal data breach, the Data Fiduciary shall intimate to the Board, \u2014 > (a) without delay, a description of the breach, including its nature, extent, timing and location of occurrence and the likely impact; > (b) within seventy-two hours of becom"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.95,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "rule-7-2",
+          "breach-72h",
+          "statutory"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e29",
+        "type": "observation",
+        "content": "[India DPDP 2025 | cross_border_transfer | statutory_mandate] Permitted unless restricted by Central Govt blacklist/foreign-state order",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)",
+          "evidence": "> \"15. Transfer of personal data outside the territory of India.\u2014 Any personal data processed by a Data Fiduciary under the Act may be transferred outside the territory of India subject to the restriction that the Data Fiduciary shall meet such requirements as the Central Governm"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.95,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "rule-15",
+          "cross-border"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e30",
+        "type": "observation",
+        "content": "[India DPDP 2025 | cross_border_transfer | statutory_mandate] Permitted unless restricted by Central Govt blacklist/foreign-state order",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)",
+          "evidence": "**Compliance Impact:** Unlike EU GDPR adequacy/SCCs, India uses a negative-list (blacklist) approach \u2014 cross-border transfer to US-hosted AI coding agents is permitted *unless* restricted by Central Government order, and subject to foreign-government-access restrictions plus stri"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "uncalibrated vanilla default"
+        },
+        "created_by": {
+          "worker_id": "vanilla_reader",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.95,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "rule-15",
+          "cross-border"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      }
+    ]
+  },
+  "after_clauseswarm": {
+    "task_instruction": "Audit AI coding agent legal terms (GitHub Copilot, Cursor, Windsurf, Claude Code) against India DPDP Act 2023 & Rules 2025.",
+    "iteration": 5,
+    "documents": [
+      {
+        "id": "doc_1",
+        "name": "01_github_copilot_terms.md",
+        "size_bytes": 3598,
+        "source_path": "C:\\Users\\prsnl\\.gemini\\antigravity\\scratch\\irys-hackathon\\clauseswarm\\corpus\\01_github_copilot_terms.md",
+        "headings": [
+          "GitHub Copilot \u2014 Official Legal Terms, Data Retention, ZDR & IP Indemnity Summary",
+          "1. Agreement Transition (Effective March 5, 2026)",
+          "2. Model Training Policy (Tier Split)",
+          "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "4. Intellectual Property (IP) Indemnification & Copyright Commitment"
+        ],
+        "read_status": "fully_read",
+        "sections_read": [
+          "GitHub Copilot \u2014 Official Legal Terms, Data Retention, ZDR & IP Indemnity Summary",
+          "1. Agreement Transition (Effective March 5, 2026)",
+          "2. Model Training Policy (Tier Split)",
+          "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "4. Intellectual Property (IP) Indemnification & Copyright Commitment"
+        ],
+        "sections_unread": []
+      },
+      {
+        "id": "doc_2",
+        "name": "02_cursor_terms_privacy.md",
+        "size_bytes": 4036,
+        "source_path": "C:\\Users\\prsnl\\.gemini\\antigravity\\scratch\\irys-hackathon\\clauseswarm\\corpus\\02_cursor_terms_privacy.md",
+        "headings": [
+          "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+          "3. Intellectual Property (IP) Indemnification \u2014 One-Way Clause (\u00a713)",
+          "4. Governance & Auditability"
+        ],
+        "read_status": "fully_read",
+        "sections_read": [
+          "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+          "3. Intellectual Property (IP) Indemnification \u2014 One-Way Clause (\u00a713)",
+          "4. Governance & Auditability"
+        ],
+        "sections_unread": []
+      },
+      {
+        "id": "doc_3",
+        "name": "03_windsurf_cognition_terms.md",
+        "size_bytes": 2932,
+        "source_path": "C:\\Users\\prsnl\\.gemini\\antigravity\\scratch\\irys-hackathon\\clauseswarm\\corpus\\03_windsurf_cognition_terms.md",
+        "headings": [
+          "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "2. Critical Tier & Governance Traps",
+          "3. Zero Data Retention (ZDR) Carve-Outs",
+          "4. Intellectual Property (IP) Indemnification (\u00a79.1)"
+        ],
+        "read_status": "fully_read",
+        "sections_read": [
+          "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "2. Critical Tier & Governance Traps",
+          "3. Zero Data Retention (ZDR) Carve-Outs",
+          "4. Intellectual Property (IP) Indemnification (\u00a79.1)"
+        ],
+        "sections_unread": []
+      },
+      {
+        "id": "doc_4",
+        "name": "04_anthropic_claude_code_terms.md",
+        "size_bytes": 3145,
+        "source_path": "C:\\Users\\prsnl\\.gemini\\antigravity\\scratch\\irys-hackathon\\clauseswarm\\corpus\\04_anthropic_claude_code_terms.md",
+        "headings": [
+          "Anthropic Claude Code \u2014 Commercial Terms, Default 30-Day Retention, ZDR & Indemnity",
+          "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "4. Intellectual Property (IP) Indemnification"
+        ],
+        "read_status": "fully_read",
+        "sections_read": [
+          "Anthropic Claude Code \u2014 Commercial Terms, Default 30-Day Retention, ZDR & Indemnity",
+          "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "4. Intellectual Property (IP) Indemnification"
+        ],
+        "sections_unread": []
+      },
+      {
+        "id": "doc_5",
+        "name": "05_india_dpdp_act_rules_2025.md",
+        "size_bytes": 5064,
+        "source_path": "C:\\Users\\prsnl\\.gemini\\antigravity\\scratch\\irys-hackathon\\clauseswarm\\corpus\\05_india_dpdp_act_rules_2025.md",
+        "headings": [
+          "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+          "3. Rule 7(2) \u2014 Mandatory 72-Hour Personal Data Breach Notification (Verbatim)",
+          "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)"
+        ],
+        "read_status": "fully_read",
+        "sections_read": [
+          "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+          "3. Rule 7(2) \u2014 Mandatory 72-Hour Personal Data Breach Notification (Verbatim)",
+          "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)"
+        ],
+        "sections_unread": []
+      }
+    ],
+    "entries": [
+      {
+        "id": "e1",
+        "type": "observation",
+        "content": "[GitHub Copilot | agreement_version | transition] Terms superseded/migrated into updated umbrella agreement",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "GitHub Copilot \u2014 Official Legal Terms, Data Retention, ZDR & IP Indemnity Summary",
+          "evidence": "Source Type: Vendor Terms & Official Documentation (Curated Primary Excerpts) Vendor: GitHub, Inc. / Microsoft Corporation Last Verified: December 2026 Official URLs: - GitHub Customer Agreements: https://github.com/customer-terms - GitHub Generative AI Services Terms (effective "
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "base(security_docs)=0.72; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.10 mutable_external_url; -0.07 conditional_scope"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.6,
+        "verified": false,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [
+          "e4"
+        ],
+        "addresses_signals": []
+      },
+      {
+        "id": "e2",
+        "type": "observation",
+        "content": "[GitHub Copilot | agreement_version | transition] Terms superseded/migrated into updated umbrella agreement",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "1. Agreement Transition (Effective March 5, 2026)",
+          "evidence": "Effective March 5, 2026, GitHub deprecated the standalone GitHub Copilot Product Specific Terms for new subscriptions and renewals. New agreements and renewals are governed by the broader GitHub Generative AI Services Terms (`gh.io/terms`), carrying over core commercial data prot"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "base(security_docs)=0.72; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.10 mutable_external_url; -0.07 conditional_scope"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.6,
+        "verified": false,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [
+          "e4"
+        ],
+        "addresses_signals": []
+      },
+      {
+        "id": "e3",
+        "type": "observation",
+        "content": "[GitHub Copilot | model_training | default_or_free] Default allows training unless eligible tier explicitly opts out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "2. Model Training Policy (Tier Split)",
+          "evidence": "- **Copilot Individual / Free / Pro / Pro+:** Individual-tier plans operate under an opt-out model where prompts, completions, and telemetry may be used for product improvement and model training unless the user explicitly disables those settings."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "base(security_docs)=0.72; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.14 carveout_ambiguity; -0.06 non_uniform_tier"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.57,
+        "verified": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e4",
+        "type": "observation",
+        "content": "[GitHub Copilot | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "evidence": "- **OpenAI / Azure-Hosted Models:** GitHub maintains a zero data retention (ZDR) agreement. Prompts and outputs are not stored for training or retained by OpenAI."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "base(security_docs)=0.72; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.86,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "superseded",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e5",
+        "type": "observation",
+        "content": "[GitHub Copilot | data_retention | default_or_carveout] Retains data/logs (~30d) via default window or classifier carve-out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "evidence": "- **Anthropic Claude Models Routed Through Copilot:** Prompts and outputs sent to certain third-party model providers (specifically Anthropic Claude models inside Copilot) may be retained by default for safety classifiers, unless eligible Copilot Business or Enterprise customers "
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "base(security_docs)=0.72; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.14 carveout_ambiguity; -0.07 conditional_scope; -0.06 non_uniform_tier"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.38,
+        "verified": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e6",
+        "type": "observation",
+        "content": "[GitHub Copilot | data_retention | default_or_carveout] Retains data/logs (~730d) via default window or classifier carve-out",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+          "evidence": "- **Engagement & Telemetry Metadata:** IDE code completion prompts/suggestions are not retained for training on commercial tiers, but engagement metadata and operational logs may be retained for up to 2 years."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "base(security_docs)=0.72; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.07 conditional_scope; -0.06 non_uniform_tier"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.52,
+        "verified": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e7",
+        "type": "observation",
+        "content": "[GitHub Copilot | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": {
+          "document": "01_github_copilot_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification & Copyright Commitment",
+          "evidence": "- **Scope:** Under the Microsoft Customer Copyright Commitment (CCC), GitHub/Microsoft provides IP defense and indemnification for eligible **Copilot Business and Enterprise** customers against third-party copyright infringement claims arising from Copilot Suggestions."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "security_docs",
+          "motivation": "base(security_docs)=0.72; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 1
+        },
+        "confidence": 0.53,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e8",
+        "type": "observation",
+        "content": "[Cursor | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+          "evidence": "- **Headline Commitment:** Cursor states that when Privacy Mode is enabled, it maintains Zero Data Retention (ZDR) agreements with AI model inference providers so providers do not permanently store or train on customer prompts and completions."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.81,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "disputed",
+        "supports": [
+          "e4"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e9",
+        "type": "observation",
+        "content": "[Cursor | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+          "evidence": "- **Carve-Out #3 \u2014 Non-ZDR Model Opt-In:** Certain non-ZDR models may be selectable via explicit opt-in, bypassing ZDR protections if not restricted by org admin policy."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.14 carveout_ambiguity"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.66,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [
+          "e4"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e10",
+        "type": "observation",
+        "content": "[Cursor | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "3. Intellectual Property (IP) Indemnification \u2014 One-Way Clause (\u00a713)",
+          "evidence": "- **Terms of Service Section 13 (Indemnity):** Cursor's standard Terms place indemnification **on the customer**, not Anysphere: \"To the fullest extent permitted by law, you are responsible for your use of the Service, and you will defend and indemnify Anysphere, its affiliates a"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.49,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "liability-trap"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e7"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e11",
+        "type": "contradiction",
+        "content": "CONFLICT: [e10] [Cursor | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier vs [e7] [GitHub Copilot | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 2
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e12",
+        "type": "observation",
+        "content": "[Cursor | breach_auditability | lower_tier_gap] Lacks centralized SCIM/audit logs required for fast incident attribution",
+        "source": {
+          "document": "02_cursor_terms_privacy.md",
+          "section": "4. Governance & Auditability",
+          "evidence": "Lower tiers lack centralized SCIM provisioning and comprehensive enterprise audit logs, increasing shadow-IT and incident-reconstruction risk during regulatory breach notifications."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.06 non_uniform_tier"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 2
+        },
+        "confidence": 0.67,
+        "verified": false,
+        "tags": [
+          "audit-log-gap",
+          "breach-72h"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e13",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | agreement_version | transition] Terms superseded/migrated into updated umbrella agreement",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "Following the acquisition of Codeium's Windsurf IDE ecosystem by Cognition AI, updated Platform Terms (Section 3.3.1 \u2014 *Use of Customer Data*) explicitly shifted the default posture to allow model training unless an eligible customer actively opts out:"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.07 conditional_scope"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.78,
+        "verified": false,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [
+          "e14"
+        ],
+        "addresses_signals": []
+      },
+      {
+        "id": "e14",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.76,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "superseded",
+        "supports": [
+          "e4",
+          "e8"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e15",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | model_training | paid_commercial] No training on customer prompts/code",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.73,
+        "verified": false,
+        "tags": [
+          "training",
+          "privacy"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e16",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | model_training | default_or_free] Default allows training unless eligible tier explicitly opts out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+          "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.06 non_uniform_tier"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.79,
+        "verified": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e17",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | model_training | default_or_free] Default allows training unless eligible tier explicitly opts out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "2. Critical Tier & Governance Traps",
+          "evidence": "- **Free Tier Has No Opt-Out:** Free-tier users have no documented opt-out under Section 3.3.1; data processing defaults permit model training."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.06 non_uniform_tier"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.67,
+        "verified": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e15"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e18",
+        "type": "contradiction",
+        "content": "CONFLICT: [e17] [Windsurf (Cognition) | model_training | default_or_free] Default allows training unless eligible tier explicitly opts out vs [e15] [Windsurf (Cognition) | model_training | paid_commercial] No training on customer prompts/code",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 3
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e19",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "2. Critical Tier & Governance Traps",
+          "evidence": "- **Individual Shadow-IT Trap:** Individual developers cannot guarantee Zero Data Retention on behalf of a Teams workspace, and developers using personal Free accounts expose proprietary codebases to training defaults."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.75,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [
+          "e4",
+          "e8"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e20",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "3. Zero Data Retention (ZDR) Carve-Outs",
+          "evidence": "Even after an eligible customer exercises the Opt-Out to enable Zero Data Retention with underlying model providers, platform terms carve out temporary retention or disclosure for: - Abuse detection and safety enforcement - Acceptable Use Policy (AUP) violation reviews - Legally "
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.14 carveout_ambiguity"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.61,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [
+          "e4",
+          "e8"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e21",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification (\u00a79.1)",
+          "evidence": "- **Free Tier Exclusion:** Section 9.1 excludes free-tier users \u2014 **zero IP infringement indemnification** is provided on non-paying plans."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.61,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "liability-trap"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e7"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e22",
+        "type": "contradiction",
+        "content": "CONFLICT: [e21] [Windsurf (Cognition) | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier vs [e7] [GitHub Copilot | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 3
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e23",
+        "type": "observation",
+        "content": "[Windsurf (Cognition) | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": {
+          "document": "03_windsurf_cognition_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification (\u00a79.1)",
+          "evidence": "- **Paid Tiers:** Paid tiers retain Cognition's IP infringement indemnification, subject to standard SaaS limitations and contractual conditions. Compared to hyperscaler commitments (Microsoft/GitHub CCC, AWS Bedrock, GCP Vertex), standalone IDE indemnification relies on custom n"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 3
+        },
+        "confidence": 0.73,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e10"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e24",
+        "type": "contradiction",
+        "content": "CONFLICT: [e23] [Windsurf (Cognition) | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions) vs [e10] [Cursor | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 3
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e25",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "Anthropic Claude Code \u2014 Commercial Terms, Default 30-Day Retention, ZDR & Indemnity",
+          "evidence": "Source Type: Vendor Commercial Terms & Official Documentation (Curated Primary Excerpts) Vendor: Anthropic, PBC Last Verified: December 2026 Official URLs: - Legal & Commercial Terms: https://www.anthropic.com/legal/commercial-terms - Claude Code Privacy & Data Handling: https://"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.58,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "disputed",
+        "supports": [
+          "e4",
+          "e8",
+          "e14"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e26",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | default_or_carveout] Retains data/logs (~30d) via default window or classifier carve-out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "evidence": "- **Standard Commercial Default:** Commercial Claude Code and API deployments operate under standard commercial retention (30 days) by default \u2014 **not** Zero Data Retention."
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.07 conditional_scope; -0.06 non_uniform_tier"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.6,
+        "verified": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e25"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e27",
+        "type": "contradiction",
+        "content": "CONFLICT: [e26] [Anthropic Claude Code | data_retention | default_or_carveout] Retains data/logs (~30d) via default window or classifier carve-out vs [e25] [Anthropic Claude Code | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 4
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e28",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "evidence": "- **Zero Data Retention (ZDR) Requires Separate Approval:** ZDR is NOT enabled by default when you sign up for a commercial API key or Claude Code. Eligible organizations must separately request and receive ZDR approval from Anthropic sales/account teams (or deploy via approved E"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.7,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [
+          "e4",
+          "e8",
+          "e14"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e29",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+          "evidence": "- **Explicit ZDR Carve-Outs:** Even when ZDR is approved and configured, Anthropic does not store inputs/outputs at rest after returning the response *except* where required: 1. To comply with applicable law 2. To investigate or combat misuse, safety violations, or harm 3. Safety"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.14 carveout_ambiguity"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.56,
+        "verified": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "active",
+        "supports": [
+          "e4",
+          "e8",
+          "e14"
+        ],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e30",
+        "type": "observation",
+        "content": "[Anthropic Claude Code | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "source": {
+          "document": "04_anthropic_claude_code_terms.md",
+          "section": "4. Intellectual Property (IP) Indemnification",
+          "evidence": "- **Commercial Terms:** Anthropic's Commercial Terms include IP indemnification protections for paid/commercial users covering eligible third-party infringement claims arising from authorized use of services and generated outputs, subject to prompt notice, control of defense, com"
+        },
+        "epistemic": {
+          "classification": "contract_clause",
+          "credibility": "contract_terms",
+          "motivation": "base(contract_terms)=0.80; +0.03 verbatim_excerpt; +0.02 anchored_section"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 4
+        },
+        "confidence": 0.73,
+        "verified": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e10",
+          "e21"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e31",
+        "type": "contradiction",
+        "content": "CONFLICT: [e30] [Anthropic Claude Code | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions) vs [e10] [Cursor | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 4
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e32",
+        "type": "contradiction",
+        "content": "CONFLICT: [e30] [Anthropic Claude Code | ip_indemnity | enterprise_or_paid] Vendor provides IP infringement defense (subject to external/tier conditions) vs [e21] [Windsurf (Cognition) | ip_indemnity | customer_or_free_excluded] One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 4
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e33",
+        "type": "observation",
+        "content": "[India DPDP 2025 | data_retention | statutory_mandate] Mandatory minimum 365-day log retention (incl. Data Processors)",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+          "evidence": "> \"(3) Without prejudice to sub-rules (1) and (2), a Data Fiduciary shall retain, in respect of any processing of personal data undertaken by it or on its behalf by a Data Processor, such personal data, associated traffic data and other logs of the processing for a minimum period"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "base(statute)=0.91; +0.03 verbatim_excerpt; +0.02 anchored_section; +0.02 numeric_mandate"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.83,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "retention",
+          "rule-8-3",
+          "statutory"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e4",
+          "e5",
+          "e8",
+          "e14"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e34",
+        "type": "contradiction",
+        "content": "CONFLICT: [e33] [India DPDP 2025 | data_retention | statutory_mandate] Mandatory minimum 365-day log retention (incl. Data Processors) vs [e4] [GitHub Copilot | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 5
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e35",
+        "type": "contradiction",
+        "content": "CONFLICT: [e33] [India DPDP 2025 | data_retention | statutory_mandate] Mandatory minimum 365-day log retention (incl. Data Processors) vs [e5] [GitHub Copilot | data_retention | default_or_carveout] Retains data/logs (~30d) via default window or classifier carve-out",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 5
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e36",
+        "type": "contradiction",
+        "content": "CONFLICT: [e33] [India DPDP 2025 | data_retention | statutory_mandate] Mandatory minimum 365-day log retention (incl. Data Processors) vs [e8] [Cursor | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 5
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e37",
+        "type": "contradiction",
+        "content": "CONFLICT: [e33] [India DPDP 2025 | data_retention | statutory_mandate] Mandatory minimum 365-day log retention (incl. Data Processors) vs [e14] [Windsurf (Cognition) | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 5
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e38",
+        "type": "observation",
+        "content": "[India DPDP 2025 | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+          "evidence": "- **Direct Conflict With Vendor ZDR:** Vendors promising strict Zero Data Retention erase inputs/outputs immediately after inference. That creates a **Compliance Inversion Trap**: turning ON vendor ZDR can leave an Indian Data Fiduciary without the 1-year processing logs required"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "base(statute)=0.91; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.14 carveout_ambiguity; +0.02 numeric_mandate"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.72,
+        "verified": true,
+        "tags": [
+          "zdr",
+          "retention"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e6"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e39",
+        "type": "contradiction",
+        "content": "CONFLICT: [e38] [India DPDP 2025 | data_retention | zdr_mode] Zero Data Retention (0d) advertised under ZDR / Opt-Out vs [e6] [GitHub Copilot | data_retention | default_or_carveout] Retains data/logs (~730d) via default window or classifier carve-out",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 5
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e40",
+        "type": "observation",
+        "content": "[India DPDP 2025 | breach_auditability | statutory_mandate] Mandatory 72-hour breach report with root cause & actor attribution",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "3. Rule 7(2) \u2014 Mandatory 72-Hour Personal Data Breach Notification (Verbatim)",
+          "evidence": "> \"(2) On becoming aware of any personal data breach, the Data Fiduciary shall intimate to the Board, \u2014 > (a) without delay, a description of the breach, including its nature, extent, timing and location of occurrence and the likely impact; > (b) within seventy-two hours of becom"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "base(statute)=0.91; +0.03 verbatim_excerpt; +0.02 anchored_section; +0.02 numeric_mandate"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.83,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "rule-7-2",
+          "breach-72h",
+          "statutory"
+        ],
+        "status": "disputed",
+        "supports": [],
+        "contradicts": [
+          "e12"
+        ],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e41",
+        "type": "contradiction",
+        "content": "CONFLICT: [e40] [India DPDP 2025 | breach_auditability | statutory_mandate] Mandatory 72-hour breach report with root cause & actor attribution vs [e12] [Cursor | breach_auditability | lower_tier_gap] Lacks centralized SCIM/audit logs required for fast incident attribution",
+        "source": null,
+        "epistemic": null,
+        "created_by": {
+          "worker_id": "system",
+          "description": "contradiction_detection",
+          "iteration": 5
+        },
+        "confidence": 1.0,
+        "verified": null,
+        "tags": [
+          "auto-conflict",
+          "cross-doc"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e42",
+        "type": "observation",
+        "content": "[India DPDP 2025 | cross_border_transfer | statutory_mandate] Permitted unless restricted by Central Govt blacklist/foreign-state order",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)",
+          "evidence": "> \"15. Transfer of personal data outside the territory of India.\u2014 Any personal data processed by a Data Fiduciary under the Act may be transferred outside the territory of India subject to the restriction that the Data Fiduciary shall meet such requirements as the Central Governm"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "base(statute)=0.91; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.07 conditional_scope"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.89,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "rule-15",
+          "cross-border"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      },
+      {
+        "id": "e43",
+        "type": "observation",
+        "content": "[India DPDP 2025 | cross_border_transfer | statutory_mandate] Permitted unless restricted by Central Govt blacklist/foreign-state order",
+        "source": {
+          "document": "05_india_dpdp_act_rules_2025.md",
+          "section": "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)",
+          "evidence": "**Compliance Impact:** Unlike EU GDPR adequacy/SCCs, India uses a negative-list (blacklist) approach \u2014 cross-border transfer to US-hosted AI coding agents is permitted *unless* restricted by Central Government order, and subject to foreign-government-access restrictions plus stri"
+        },
+        "epistemic": {
+          "classification": "statutory_text",
+          "credibility": "statute",
+          "motivation": "base(statute)=0.91; +0.03 verbatim_excerpt; +0.02 anchored_section; -0.07 conditional_scope"
+        },
+        "created_by": {
+          "worker_id": "clauseswarm_crossref_worker",
+          "description": "claim_extractor",
+          "iteration": 5
+        },
+        "confidence": 0.89,
+        "verified": true,
+        "tags": [
+          "dpdp",
+          "rule-15",
+          "cross-border"
+        ],
+        "status": "active",
+        "supports": [],
+        "contradicts": [],
+        "supersedes": [],
+        "addresses_signals": []
+      }
+    ],
+    "signals": [
+      {
+        "id": "s1",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e10 and e7",
+        "origin_entry": "e10",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 2
+      },
+      {
+        "id": "s2",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e17 and e15",
+        "origin_entry": "e17",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 3
+      },
+      {
+        "id": "s3",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e21 and e7",
+        "origin_entry": "e21",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 3
+      },
+      {
+        "id": "s4",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e23 and e10",
+        "origin_entry": "e23",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 3
+      },
+      {
+        "id": "s5",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e26 and e25",
+        "origin_entry": "e26",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 4
+      },
+      {
+        "id": "s6",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e30 and e10",
+        "origin_entry": "e30",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 4
+      },
+      {
+        "id": "s8",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e33 and e4",
+        "origin_entry": "e33",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 5
+      },
+      {
+        "id": "s12",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e38 and e6",
+        "origin_entry": "e38",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 5
+      },
+      {
+        "id": "s13",
+        "type": "contradiction_resolution",
+        "content": "Resolve conflict between e40 and e12",
+        "origin_entry": "e40",
+        "priority": "critical",
+        "status": "open",
+        "addressed_by": null,
+        "iteration_created": 5
+      }
+    ],
+    "edges": [
+      {
+        "source": "e1",
+        "target": "e4",
+        "relation": "supersedes"
+      },
+      {
+        "source": "e2",
+        "target": "e4",
+        "relation": "supersedes"
+      },
+      {
+        "source": "e8",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e9",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e10",
+        "target": "e7",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e13",
+        "target": "e14",
+        "relation": "supersedes"
+      },
+      {
+        "source": "e14",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e14",
+        "target": "e8",
+        "relation": "supports"
+      },
+      {
+        "source": "e17",
+        "target": "e15",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e19",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e19",
+        "target": "e8",
+        "relation": "supports"
+      },
+      {
+        "source": "e20",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e20",
+        "target": "e8",
+        "relation": "supports"
+      },
+      {
+        "source": "e21",
+        "target": "e7",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e23",
+        "target": "e10",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e25",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e25",
+        "target": "e8",
+        "relation": "supports"
+      },
+      {
+        "source": "e25",
+        "target": "e14",
+        "relation": "supports"
+      },
+      {
+        "source": "e26",
+        "target": "e25",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e28",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e28",
+        "target": "e8",
+        "relation": "supports"
+      },
+      {
+        "source": "e28",
+        "target": "e14",
+        "relation": "supports"
+      },
+      {
+        "source": "e29",
+        "target": "e4",
+        "relation": "supports"
+      },
+      {
+        "source": "e29",
+        "target": "e8",
+        "relation": "supports"
+      },
+      {
+        "source": "e29",
+        "target": "e14",
+        "relation": "supports"
+      },
+      {
+        "source": "e30",
+        "target": "e10",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e30",
+        "target": "e21",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e33",
+        "target": "e4",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e33",
+        "target": "e5",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e33",
+        "target": "e8",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e33",
+        "target": "e14",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e38",
+        "target": "e6",
+        "relation": "contradicts"
+      },
+      {
+        "source": "e40",
+        "target": "e12",
+        "relation": "contradicts"
+      }
+    ],
+    "metrics": {
+      "total_entries": 43,
+      "claim_entries": 30,
+      "linked_entries": 20,
+      "crossref_coverage_pct": 66.7,
+      "support_edges": 17,
+      "contradict_edges": 13,
+      "supersede_edges": 3,
+      "total_edges": 33,
+      "disputed_entries": 16,
+      "conflict_nodes": 13,
+      "superseded_entries": 2,
+      "confidence_mean": 0.682,
+      "confidence_stdev": 0.125,
+      "confidence_min": 0.38,
+      "confidence_max": 0.89,
+      "open_signals": 9,
+      "addressed_signals": 0,
+      "signal_closure_pct": 0.0
+    },
+    "claims": [
+      {
+        "entry_id": "e1",
+        "entity": "GitHub Copilot",
+        "attribute": "agreement_version",
+        "tier_scope": "transition",
+        "value": "Terms superseded/migrated into updated umbrella agreement",
+        "polarity": "conditional",
+        "retention_days": null,
+        "source_doc": "01_github_copilot_terms.md",
+        "section": "GitHub Copilot \u2014 Official Legal Terms, Data Retention, ZDR & IP Indemnity Summary",
+        "evidence": "Source Type: Vendor Terms & Official Documentation (Curated Primary Excerpts) Vendor: GitHub, Inc. / Microsoft Corporation Last Verified: December 2026 Official URLs: - GitHub Customer Agreements: https://github.com/customer-terms - GitHub Generative AI Services Terms (effective ",
+        "source_type": "security_docs",
+        "effective_date": "March 5, 2026",
+        "has_carveout": false,
+        "is_external_ref": true,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ]
+      },
+      {
+        "entry_id": "e2",
+        "entity": "GitHub Copilot",
+        "attribute": "agreement_version",
+        "tier_scope": "transition",
+        "value": "Terms superseded/migrated into updated umbrella agreement",
+        "polarity": "conditional",
+        "retention_days": null,
+        "source_doc": "01_github_copilot_terms.md",
+        "section": "1. Agreement Transition (Effective March 5, 2026)",
+        "evidence": "Effective March 5, 2026, GitHub deprecated the standalone GitHub Copilot Product Specific Terms for new subscriptions and renewals. New agreements and renewals are governed by the broader GitHub Generative AI Services Terms (`gh.io/terms`), carrying over core commercial data prot",
+        "source_type": "security_docs",
+        "effective_date": "March 5, 2026",
+        "has_carveout": false,
+        "is_external_ref": true,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ]
+      },
+      {
+        "entry_id": "e3",
+        "entity": "GitHub Copilot",
+        "attribute": "model_training",
+        "tier_scope": "default_or_free",
+        "value": "Default allows training unless eligible tier explicitly opts out",
+        "polarity": "negative",
+        "retention_days": null,
+        "source_doc": "01_github_copilot_terms.md",
+        "section": "2. Model Training Policy (Tier Split)",
+        "evidence": "- **Copilot Individual / Free / Pro / Pro+:** Individual-tier plans operate under an opt-out model where prompts, completions, and telemetry may be used for product improvement and model training unless the user explicitly disables those settings.",
+        "source_type": "security_docs",
+        "effective_date": null,
+        "has_carveout": true,
+        "is_external_ref": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ]
+      },
+      {
+        "entry_id": "e4",
+        "entity": "GitHub Copilot",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "01_github_copilot_terms.md",
+        "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+        "evidence": "- **OpenAI / Azure-Hosted Models:** GitHub maintains a zero data retention (ZDR) agreement. Prompts and outputs are not stored for training or retained by OpenAI.",
+        "source_type": "security_docs",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e5",
+        "entity": "GitHub Copilot",
+        "attribute": "data_retention",
+        "tier_scope": "default_or_carveout",
+        "value": "Retains data/logs (~30d) via default window or classifier carve-out",
+        "polarity": "conditional",
+        "retention_days": 30.0,
+        "source_doc": "01_github_copilot_terms.md",
+        "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+        "evidence": "- **Anthropic Claude Models Routed Through Copilot:** Prompts and outputs sent to certain third-party model providers (specifically Anthropic Claude models inside Copilot) may be retained by default for safety classifiers, unless eligible Copilot Business or Enterprise customers ",
+        "source_type": "security_docs",
+        "effective_date": null,
+        "has_carveout": true,
+        "is_external_ref": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ]
+      },
+      {
+        "entry_id": "e6",
+        "entity": "GitHub Copilot",
+        "attribute": "data_retention",
+        "tier_scope": "default_or_carveout",
+        "value": "Retains data/logs (~730d) via default window or classifier carve-out",
+        "polarity": "conditional",
+        "retention_days": 730.0,
+        "source_doc": "01_github_copilot_terms.md",
+        "section": "3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap",
+        "evidence": "- **Engagement & Telemetry Metadata:** IDE code completion prompts/suggestions are not retained for training on commercial tiers, but engagement metadata and operational logs may be retained for up to 2 years.",
+        "source_type": "security_docs",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ]
+      },
+      {
+        "entry_id": "e7",
+        "entity": "GitHub Copilot",
+        "attribute": "ip_indemnity",
+        "tier_scope": "enterprise_or_paid",
+        "value": "Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "polarity": "positive",
+        "retention_days": null,
+        "source_doc": "01_github_copilot_terms.md",
+        "section": "4. Intellectual Property (IP) Indemnification & Copyright Commitment",
+        "evidence": "- **Scope:** Under the Microsoft Customer Copyright Commitment (CCC), GitHub/Microsoft provides IP defense and indemnification for eligible **Copilot Business and Enterprise** customers against third-party copyright infringement claims arising from Copilot Suggestions.",
+        "source_type": "security_docs",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ]
+      },
+      {
+        "entry_id": "e8",
+        "entity": "Cursor",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "02_cursor_terms_privacy.md",
+        "section": "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+        "evidence": "- **Headline Commitment:** Cursor states that when Privacy Mode is enabled, it maintains Zero Data Retention (ZDR) agreements with AI model inference providers so providers do not permanently store or train on customer prompts and completions.",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e9",
+        "entity": "Cursor",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "02_cursor_terms_privacy.md",
+        "section": "2. Zero Data Retention (ZDR) & Hidden Retention Carve-Outs",
+        "evidence": "- **Carve-Out #3 \u2014 Non-ZDR Model Opt-In:** Certain non-ZDR models may be selectable via explicit opt-in, bypassing ZDR protections if not restricted by org admin policy.",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": true,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e10",
+        "entity": "Cursor",
+        "attribute": "ip_indemnity",
+        "tier_scope": "customer_or_free_excluded",
+        "value": "One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "polarity": "negative",
+        "retention_days": null,
+        "source_doc": "02_cursor_terms_privacy.md",
+        "section": "3. Intellectual Property (IP) Indemnification \u2014 One-Way Clause (\u00a713)",
+        "evidence": "- **Terms of Service Section 13 (Indemnity):** Cursor's standard Terms place indemnification **on the customer**, not Anysphere: \"To the fullest extent permitted by law, you are responsible for your use of the Service, and you will defend and indemnify Anysphere, its affiliates a",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "indemnity",
+          "liability-trap"
+        ]
+      },
+      {
+        "entry_id": "e12",
+        "entity": "Cursor",
+        "attribute": "breach_auditability",
+        "tier_scope": "lower_tier_gap",
+        "value": "Lacks centralized SCIM/audit logs required for fast incident attribution",
+        "polarity": "negative",
+        "retention_days": null,
+        "source_doc": "02_cursor_terms_privacy.md",
+        "section": "4. Governance & Auditability",
+        "evidence": "Lower tiers lack centralized SCIM provisioning and comprehensive enterprise audit logs, increasing shadow-IT and incident-reconstruction risk during regulatory breach notifications.",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "audit-log-gap",
+          "breach-72h"
+        ]
+      },
+      {
+        "entry_id": "e13",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "agreement_version",
+        "tier_scope": "transition",
+        "value": "Terms superseded/migrated into updated umbrella agreement",
+        "polarity": "conditional",
+        "retention_days": null,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+        "evidence": "Following the acquisition of Codeium's Windsurf IDE ecosystem by Cognition AI, updated Platform Terms (Section 3.3.1 \u2014 *Use of Customer Data*) explicitly shifted the default posture to allow model training unless an eligible customer actively opts out:",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "supersession",
+          "contract-transition"
+        ]
+      },
+      {
+        "entry_id": "e14",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+        "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e15",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "model_training",
+        "tier_scope": "paid_commercial",
+        "value": "No training on customer prompts/code",
+        "polarity": "positive",
+        "retention_days": null,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+        "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "training",
+          "privacy"
+        ]
+      },
+      {
+        "entry_id": "e16",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "model_training",
+        "tier_scope": "default_or_free",
+        "value": "Default allows training unless eligible tier explicitly opts out",
+        "polarity": "negative",
+        "retention_days": null,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)",
+        "evidence": "> \"Cognition may use Customer Data for model training purposes and to improve and enhance the Services. If you subscribe to a paid Service Tier, you may opt out of this use ('Opt-Out'). Following an Opt-Out election: (A) Customer Data will not be used for any other purpose, inclu",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ]
+      },
+      {
+        "entry_id": "e17",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "model_training",
+        "tier_scope": "default_or_free",
+        "value": "Default allows training unless eligible tier explicitly opts out",
+        "polarity": "negative",
+        "retention_days": null,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "2. Critical Tier & Governance Traps",
+        "evidence": "- **Free Tier Has No Opt-Out:** Free-tier users have no documented opt-out under Section 3.3.1; data processing defaults permit model training.",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "training",
+          "opt-out-trap"
+        ]
+      },
+      {
+        "entry_id": "e19",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "2. Critical Tier & Governance Traps",
+        "evidence": "- **Individual Shadow-IT Trap:** Individual developers cannot guarantee Zero Data Retention on behalf of a Teams workspace, and developers using personal Free accounts expose proprietary codebases to training defaults.",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e20",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "3. Zero Data Retention (ZDR) Carve-Outs",
+        "evidence": "Even after an eligible customer exercises the Opt-Out to enable Zero Data Retention with underlying model providers, platform terms carve out temporary retention or disclosure for: - Abuse detection and safety enforcement - Acceptable Use Policy (AUP) violation reviews - Legally ",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": true,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e21",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "ip_indemnity",
+        "tier_scope": "customer_or_free_excluded",
+        "value": "One-way customer indemnity OR zero vendor indemnity on free/self-serve tier",
+        "polarity": "negative",
+        "retention_days": null,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "4. Intellectual Property (IP) Indemnification (\u00a79.1)",
+        "evidence": "- **Free Tier Exclusion:** Section 9.1 excludes free-tier users \u2014 **zero IP infringement indemnification** is provided on non-paying plans.",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "indemnity",
+          "liability-trap"
+        ]
+      },
+      {
+        "entry_id": "e23",
+        "entity": "Windsurf (Cognition)",
+        "attribute": "ip_indemnity",
+        "tier_scope": "enterprise_or_paid",
+        "value": "Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "polarity": "positive",
+        "retention_days": null,
+        "source_doc": "03_windsurf_cognition_terms.md",
+        "section": "4. Intellectual Property (IP) Indemnification (\u00a79.1)",
+        "evidence": "- **Paid Tiers:** Paid tiers retain Cognition's IP infringement indemnification, subject to standard SaaS limitations and contractual conditions. Compared to hyperscaler commitments (Microsoft/GitHub CCC, AWS Bedrock, GCP Vertex), standalone IDE indemnification relies on custom n",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ]
+      },
+      {
+        "entry_id": "e25",
+        "entity": "Anthropic Claude Code",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "04_anthropic_claude_code_terms.md",
+        "section": "Anthropic Claude Code \u2014 Commercial Terms, Default 30-Day Retention, ZDR & Indemnity",
+        "evidence": "Source Type: Vendor Commercial Terms & Official Documentation (Curated Primary Excerpts) Vendor: Anthropic, PBC Last Verified: December 2026 Official URLs: - Legal & Commercial Terms: https://www.anthropic.com/legal/commercial-terms - Claude Code Privacy & Data Handling: https://",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e26",
+        "entity": "Anthropic Claude Code",
+        "attribute": "data_retention",
+        "tier_scope": "default_or_carveout",
+        "value": "Retains data/logs (~30d) via default window or classifier carve-out",
+        "polarity": "conditional",
+        "retention_days": 30.0,
+        "source_doc": "04_anthropic_claude_code_terms.md",
+        "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+        "evidence": "- **Standard Commercial Default:** Commercial Claude Code and API deployments operate under standard commercial retention (30 days) by default \u2014 **not** Zero Data Retention.",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "retention",
+          "carve-out",
+          "two-clock"
+        ]
+      },
+      {
+        "entry_id": "e28",
+        "entity": "Anthropic Claude Code",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "04_anthropic_claude_code_terms.md",
+        "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+        "evidence": "- **Zero Data Retention (ZDR) Requires Separate Approval:** ZDR is NOT enabled by default when you sign up for a commercial API key or Claude Code. Eligible organizations must separately request and receive ZDR approval from Anthropic sales/account teams (or deploy via approved E",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e29",
+        "entity": "Anthropic Claude Code",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "04_anthropic_claude_code_terms.md",
+        "section": "3. Data Retention \u2014 Default 30 Days vs. Approved ZDR",
+        "evidence": "- **Explicit ZDR Carve-Outs:** Even when ZDR is approved and configured, Anthropic does not store inputs/outputs at rest after returning the response *except* where required: 1. To comply with applicable law 2. To investigate or combat misuse, safety violations, or harm 3. Safety",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": true,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e30",
+        "entity": "Anthropic Claude Code",
+        "attribute": "ip_indemnity",
+        "tier_scope": "enterprise_or_paid",
+        "value": "Vendor provides IP infringement defense (subject to external/tier conditions)",
+        "polarity": "positive",
+        "retention_days": null,
+        "source_doc": "04_anthropic_claude_code_terms.md",
+        "section": "4. Intellectual Property (IP) Indemnification",
+        "evidence": "- **Commercial Terms:** Anthropic's Commercial Terms include IP indemnification protections for paid/commercial users covering eligible third-party infringement claims arising from authorized use of services and generated outputs, subject to prompt notice, control of defense, com",
+        "source_type": "contract_terms",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "indemnity",
+          "enterprise"
+        ]
+      },
+      {
+        "entry_id": "e33",
+        "entity": "India DPDP 2025",
+        "attribute": "data_retention",
+        "tier_scope": "statutory_mandate",
+        "value": "Mandatory minimum 365-day log retention (incl. Data Processors)",
+        "polarity": "mandatory",
+        "retention_days": 365.0,
+        "source_doc": "05_india_dpdp_act_rules_2025.md",
+        "section": "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+        "evidence": "> \"(3) Without prejudice to sub-rules (1) and (2), a Data Fiduciary shall retain, in respect of any processing of personal data undertaken by it or on its behalf by a Data Processor, such personal data, associated traffic data and other logs of the processing for a minimum period",
+        "source_type": "statute",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "dpdp",
+          "retention",
+          "rule-8-3",
+          "statutory"
+        ]
+      },
+      {
+        "entry_id": "e38",
+        "entity": "India DPDP 2025",
+        "attribute": "data_retention",
+        "tier_scope": "zdr_mode",
+        "value": "Zero Data Retention (0d) advertised under ZDR / Opt-Out",
+        "polarity": "positive",
+        "retention_days": 0.0,
+        "source_doc": "05_india_dpdp_act_rules_2025.md",
+        "section": "1. Rule 8(3) \u2014 Mandatory Minimum 1-Year Retention of Processing Logs (Verbatim)",
+        "evidence": "- **Direct Conflict With Vendor ZDR:** Vendors promising strict Zero Data Retention erase inputs/outputs immediately after inference. That creates a **Compliance Inversion Trap**: turning ON vendor ZDR can leave an Indian Data Fiduciary without the 1-year processing logs required",
+        "source_type": "statute",
+        "effective_date": null,
+        "has_carveout": true,
+        "is_external_ref": false,
+        "tags": [
+          "zdr",
+          "retention"
+        ]
+      },
+      {
+        "entry_id": "e40",
+        "entity": "India DPDP 2025",
+        "attribute": "breach_auditability",
+        "tier_scope": "statutory_mandate",
+        "value": "Mandatory 72-hour breach report with root cause & actor attribution",
+        "polarity": "mandatory",
+        "retention_days": 3.0,
+        "source_doc": "05_india_dpdp_act_rules_2025.md",
+        "section": "3. Rule 7(2) \u2014 Mandatory 72-Hour Personal Data Breach Notification (Verbatim)",
+        "evidence": "> \"(2) On becoming aware of any personal data breach, the Data Fiduciary shall intimate to the Board, \u2014 > (a) without delay, a description of the breach, including its nature, extent, timing and location of occurrence and the likely impact; > (b) within seventy-two hours of becom",
+        "source_type": "statute",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "dpdp",
+          "rule-7-2",
+          "breach-72h",
+          "statutory"
+        ]
+      },
+      {
+        "entry_id": "e42",
+        "entity": "India DPDP 2025",
+        "attribute": "cross_border_transfer",
+        "tier_scope": "statutory_mandate",
+        "value": "Permitted unless restricted by Central Govt blacklist/foreign-state order",
+        "polarity": "conditional",
+        "retention_days": null,
+        "source_doc": "05_india_dpdp_act_rules_2025.md",
+        "section": "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)",
+        "evidence": "> \"15. Transfer of personal data outside the territory of India.\u2014 Any personal data processed by a Data Fiduciary under the Act may be transferred outside the territory of India subject to the restriction that the Data Fiduciary shall meet such requirements as the Central Governm",
+        "source_type": "statute",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "dpdp",
+          "rule-15",
+          "cross-border"
+        ]
+      },
+      {
+        "entry_id": "e43",
+        "entity": "India DPDP 2025",
+        "attribute": "cross_border_transfer",
+        "tier_scope": "statutory_mandate",
+        "value": "Permitted unless restricted by Central Govt blacklist/foreign-state order",
+        "polarity": "conditional",
+        "retention_days": null,
+        "source_doc": "05_india_dpdp_act_rules_2025.md",
+        "section": "4. Rule 15 & Section 16 \u2014 Cross-Border Data Transfers (Blacklist Approach)",
+        "evidence": "**Compliance Impact:** Unlike EU GDPR adequacy/SCCs, India uses a negative-list (blacklist) approach \u2014 cross-border transfer to US-hosted AI coding agents is permitted *unless* restricted by Central Government order, and subject to foreign-government-access restrictions plus stri",
+        "source_type": "statute",
+        "effective_date": null,
+        "has_carveout": false,
+        "is_external_ref": false,
+        "tags": [
+          "dpdp",
+          "rule-15",
+          "cross-border"
+        ]
+      }
+    ],
+    "crossref_links": [
+      {
+        "source_entry_id": "e8",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Cursor and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e9",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Cursor and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e10",
+        "target_entry_id": "e7",
+        "relation": "contradicts",
+        "rule_name": "One-Way Indemnity Illusion",
+        "severity": "critical",
+        "explanation": "Cursor (customer_or_free_excluded) excludes vendor IP indemnity or flips indemnity onto the customer, contrasting with GitHub Copilot."
+      },
+      {
+        "source_entry_id": "e14",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Windsurf (Cognition) and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e14",
+        "target_entry_id": "e8",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Windsurf (Cognition) and Cursor both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e17",
+        "target_entry_id": "e15",
+        "relation": "contradicts",
+        "rule_name": "Tier Training Split",
+        "severity": "high",
+        "explanation": "Windsurf (Cognition) enforces conflicting training defaults between paid_commercial and default_or_free tiers."
+      },
+      {
+        "source_entry_id": "e19",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Windsurf (Cognition) and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e19",
+        "target_entry_id": "e8",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Windsurf (Cognition) and Cursor both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e20",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Windsurf (Cognition) and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e20",
+        "target_entry_id": "e8",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Windsurf (Cognition) and Cursor both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e21",
+        "target_entry_id": "e7",
+        "relation": "contradicts",
+        "rule_name": "One-Way Indemnity Illusion",
+        "severity": "critical",
+        "explanation": "Windsurf (Cognition) (customer_or_free_excluded) excludes vendor IP indemnity or flips indemnity onto the customer, contrasting with GitHub Copilot."
+      },
+      {
+        "source_entry_id": "e23",
+        "target_entry_id": "e10",
+        "relation": "contradicts",
+        "rule_name": "One-Way Indemnity Illusion",
+        "severity": "critical",
+        "explanation": "Windsurf (Cognition) offers conditional vendor IP defense, contradicting Cursor's excluded/one-way clause."
+      },
+      {
+        "source_entry_id": "e25",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e25",
+        "target_entry_id": "e8",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and Cursor both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e25",
+        "target_entry_id": "e14",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and Windsurf (Cognition) both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e26",
+        "target_entry_id": "e25",
+        "relation": "contradicts",
+        "rule_name": "Two-Clock Retention Gap",
+        "severity": "high",
+        "explanation": "Anthropic Claude Code advertises ZDR (0d) while another clause retains data/logs (~30d) for defaults or safety classifiers."
+      },
+      {
+        "source_entry_id": "e28",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e28",
+        "target_entry_id": "e8",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and Cursor both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e28",
+        "target_entry_id": "e14",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and Windsurf (Cognition) both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e29",
+        "target_entry_id": "e4",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and GitHub Copilot both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e29",
+        "target_entry_id": "e8",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and Cursor both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e29",
+        "target_entry_id": "e14",
+        "relation": "supports",
+        "rule_name": "Shared ZDR Pattern",
+        "severity": "info",
+        "explanation": "Anthropic Claude Code and Windsurf (Cognition) both expose conditional ZDR postures across companion agreements."
+      },
+      {
+        "source_entry_id": "e30",
+        "target_entry_id": "e10",
+        "relation": "contradicts",
+        "rule_name": "One-Way Indemnity Illusion",
+        "severity": "critical",
+        "explanation": "Anthropic Claude Code offers conditional vendor IP defense, contradicting Cursor's excluded/one-way clause."
+      },
+      {
+        "source_entry_id": "e30",
+        "target_entry_id": "e21",
+        "relation": "contradicts",
+        "rule_name": "One-Way Indemnity Illusion",
+        "severity": "critical",
+        "explanation": "Anthropic Claude Code offers conditional vendor IP defense, contradicting Windsurf (Cognition)'s excluded/one-way clause."
+      },
+      {
+        "source_entry_id": "e33",
+        "target_entry_id": "e4",
+        "relation": "contradicts",
+        "rule_name": "Compliance Inversion Trap",
+        "severity": "critical",
+        "explanation": "DPDP Rule 8(3) mandates >=365-day retention incl. Data Processors, colliding directly with vendor ZDR (0d) or shorter retention window (365d)."
+      },
+      {
+        "source_entry_id": "e33",
+        "target_entry_id": "e5",
+        "relation": "contradicts",
+        "rule_name": "Compliance Inversion Trap",
+        "severity": "critical",
+        "explanation": "DPDP Rule 8(3) mandates >=365-day retention incl. Data Processors, colliding directly with vendor ZDR (30d) or shorter retention window (365d)."
+      },
+      {
+        "source_entry_id": "e33",
+        "target_entry_id": "e8",
+        "relation": "contradicts",
+        "rule_name": "Compliance Inversion Trap",
+        "severity": "critical",
+        "explanation": "DPDP Rule 8(3) mandates >=365-day retention incl. Data Processors, colliding directly with vendor ZDR (0d) or shorter retention window (365d)."
+      },
+      {
+        "source_entry_id": "e33",
+        "target_entry_id": "e14",
+        "relation": "contradicts",
+        "rule_name": "Compliance Inversion Trap",
+        "severity": "critical",
+        "explanation": "DPDP Rule 8(3) mandates >=365-day retention incl. Data Processors, colliding directly with vendor ZDR (0d) or shorter retention window (365d)."
+      },
+      {
+        "source_entry_id": "e38",
+        "target_entry_id": "e6",
+        "relation": "contradicts",
+        "rule_name": "Compliance Inversion Trap",
+        "severity": "critical",
+        "explanation": "DPDP Rule 8(3) mandates >=365-day retention incl. Data Processors, colliding directly with vendor ZDR (0d) or shorter retention window (730d)."
+      },
+      {
+        "source_entry_id": "e40",
+        "target_entry_id": "e12",
+        "relation": "contradicts",
+        "rule_name": "72-Hour Breach Blindspot",
+        "severity": "critical",
+        "explanation": "DPDP Rule 7(2)(b) demands root-cause & actor reporting within 72h, but lower-tier AI coding tools lack centralized SCIM and audit logs."
+      },
+      {
+        "source_entry_id": "e1",
+        "target_entry_id": "e4",
+        "relation": "supersedes",
+        "rule_name": "Umbrella Agreement Transition",
+        "severity": "medium",
+        "explanation": "GitHub Copilot migrated terms into an updated umbrella agreement (March 5, 2026), requiring re-verification of legacy clause anchor in '3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap'."
+      },
+      {
+        "source_entry_id": "e2",
+        "target_entry_id": "e4",
+        "relation": "supersedes",
+        "rule_name": "Umbrella Agreement Transition",
+        "severity": "medium",
+        "explanation": "GitHub Copilot migrated terms into an updated umbrella agreement (March 5, 2026), requiring re-verification of legacy clause anchor in '3. Data Retention & Multi-Provider Zero Data Retention (ZDR) Gap'."
+      },
+      {
+        "source_entry_id": "e13",
+        "target_entry_id": "e14",
+        "relation": "supersedes",
+        "rule_name": "Umbrella Agreement Transition",
+        "severity": "medium",
+        "explanation": "Windsurf (Cognition) migrated terms into an updated umbrella agreement (updated date), requiring re-verification of legacy clause anchor in '1. Corporate Transition & Default Model Training Shift (\u00a73.3.1)'."
+      }
+    ],
+    "cost_comparison": {
+      "corpus_chars": 18718,
+      "corpus_tokens_est": 4679,
+      "num_audit_questions": 10,
+      "stateful_input_tokens": 15479,
+      "stateful_output_tokens": 4850,
+      "stateless_input_tokens": 62540,
+      "stateless_output_tokens": 6500,
+      "token_reduction_pct": 75.2,
+      "assumptions": {
+        "chars_per_token": 4,
+        "input_usd_per_mtok": 3.0,
+        "output_usd_per_mtok": 15.0,
+        "model_rate_note": "Reference frontier rate ($3/$15 per MTok); heuristic estimate."
+      },
+      "stateful_cost_usd": 0.1192,
+      "stateless_cost_usd": 0.2851,
+      "savings_multiplier": 2.39
+    }
+  },
+  "findings_by_rule": {
+    "Shared ZDR Pattern": 17,
+    "One-Way Indemnity Illusion": 5,
+    "Tier Training Split": 1,
+    "Two-Clock Retention Gap": 1,
+    "Compliance Inversion Trap": 5,
+    "72-Hour Breach Blindspot": 1,
+    "Umbrella Agreement Transition": 3
+  },
+  "delta": {
+    "edges_added": 33,
+    "contradict_edges_added": 13,
+    "support_edges_added": 17,
+    "supersede_edges_added": 3,
+    "disputed_entries_added": 16,
+    "confidence_stdev_gain": 0.125
+  }
+}

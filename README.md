@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=flat-square)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-a78bfa?style=flat-square)](https://kalyan-1845.github.io/clauseswarm/)
 [![Upstream](https://img.shields.io/badge/Extends-dl1683%2Firys--stateful--swarms-fb7185?style=flat-square)](https://github.com/dl1683/irys-stateful-swarms)
+[![Upstream PR #58](https://img.shields.io/badge/Upstream%20PR-%2358%20Open-fbbf24?style=flat-square)](https://github.com/dl1683/irys-stateful-swarms/pull/58)
 
 **ClauseSwarm** fixes the #1 documented failure mode in [`dl1683/irys-stateful-swarms`](https://github.com/dl1683/irys-stateful-swarms) — turning its empty cross-reference graph (`0 / 27,549` linked entries in `FAILURE_ANALYSIS.md` §47 & §136) and flat confidence distribution (`0.9–1.0` in §170) into a **live, calibrated, cross-document contradiction auditor** with an interactive Blackboard Graph visualizer.
 

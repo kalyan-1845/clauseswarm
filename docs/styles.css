@@ -358,6 +358,20 @@ code {
 .sandbox-grid input:focus, .sandbox-grid textarea:focus { outline: none; border-color: var(--sky); }
 .sandbox-actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
 .sandbox-results { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.preset-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.file-btn {
+  display: inline-block;
+  margin: 8px 0 4px !important;
+  font-size: 0.72rem !important;
+  color: var(--sky) !important;
+  border: 1px solid rgba(56,189,248,0.35);
+  background: rgba(56,189,248,0.08);
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.file-btn:hover { background: rgba(56,189,248,0.18); }
 
 /* Patches */
 .patch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

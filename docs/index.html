@@ -33,8 +33,8 @@
 
       <nav class="header-links" aria-label="External links">
         <span id="runtimeBadge" class="runtime-badge">Loading snapshot…</span>
+        <a href="https://github.com/dl1683/irys-stateful-swarms/pull/58" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Upstream PR #58</a>
         <a href="https://github.com/kalyan-1845/clauseswarm" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
-        <a href="https://github.com/dl1683/irys-stateful-swarms" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Upstream Repo</a>
       </nav>
     </div>
   </header>
@@ -223,19 +223,31 @@
       <div class="glass-card">
         <div class="section-head">
           <h2>Live Cross-Document Conflict Sandbox</h2>
-          <button id="loadPresetBtn" class="btn btn-outline">Load DPDP vs ZDR Preset</button>
+          <div class="preset-group">
+            <button id="loadPresetBtn" class="btn btn-outline">DPDP vs Cursor</button>
+            <button id="loadGdprBtn" class="btn btn-ghost">GDPR vs SaaS AI</button>
+            <button id="loadNdaBtn" class="btn btn-ghost">NDA vs Training</button>
+          </div>
         </div>
-        <p class="muted">Paste any two vendor policies, DPAs, or statutory excerpts below. Runs in-browser deterministically (zero API key required), or routes to <code>POST /api/analyze</code> when FastAPI is running locally.</p>
+        <p class="muted">Upload <code>.md</code> / <code>.txt</code> files or paste any two policies, DPAs, or statutory excerpts. Runs 100% client-side with zero API key required, or calls <code>POST /api/analyze</code> when FastAPI runs locally.</p>
 
         <div class="sandbox-grid">
           <div>
-            <label for="docAName">Document A Title</label>
+            <div class="field-head">
+              <label for="docAName">Document A Title</label>
+              <label class="file-btn" for="docAFile">Upload .md/.txt</label>
+              <input id="docAFile" type="file" accept=".md,.txt,.json" hidden />
+            </div>
             <input id="docAName" type="text" value="vendor_ai_policy.md" />
             <label for="docAText">Document A Clauses</label>
             <textarea id="docAText" rows="7" placeholder="Paste vendor ToS, privacy policy, or ZDR clauses..."></textarea>
           </div>
           <div>
-            <label for="docBName">Document B Title</label>
+            <div class="field-head">
+              <label for="docBName">Document B Title</label>
+              <label class="file-btn" for="docBFile">Upload .md/.txt</label>
+              <input id="docBFile" type="file" accept=".md,.txt,.json" hidden />
+            </div>
             <input id="docBName" type="text" value="india_dpdp_excerpt.md" />
             <label for="docBText">Document B Clauses</label>
             <textarea id="docBText" rows="7" placeholder="Paste regulatory mandate, DPA addendum, or companion policy..."></textarea>
@@ -244,6 +256,8 @@
 
         <div class="sandbox-actions">
           <button id="runSandboxBtn" class="btn btn-primary">Run Cross-Ref Audit</button>
+          <button id="exportMdBtn" class="btn btn-outline">Export Report (.md)</button>
+          <button id="exportJsonBtn" class="btn btn-ghost">Export Graph (.json)</button>
           <span id="sandboxStatus" class="muted"></span>
         </div>
         <div id="sandboxResults" class="sandbox-results" hidden></div>

@@ -339,18 +339,18 @@
     const checks = [
       {
         rule: "Compliance Inversion / Retention Conflict",
-        pos: ["zero data retention", "zdr", "no data is retained", "not retain"],
-        neg: ["one year", "1 year", "30 days", "365", "minimum period", "retain"],
+        pos: ["zero data retention", "zdr", "no data is retained", "not retain", "shall not retain"],
+        neg: ["one year", "1 year", "30 days", "365", "minimum period", "retain", "may be stored"],
       },
       {
         rule: "Model Training Posture Conflict",
-        pos: ["no training", "never train", "not use", "excluded from training"],
-        neg: ["may use", "for training", "train our models", "no opt-out"],
+        pos: ["no training", "never train", "not use", "shall not use", "excluded from training"],
+        neg: ["may use", "for training", "train our models", "training our models", "no opt-out"],
       },
       {
         rule: "One-Way Indemnity Illusion",
         pos: ["we will indemnify", "ip defense", "defend you", "copyright commitment"],
-        neg: ["you will indemnify", "zero ip", "excludes free", "no indemnification"],
+        neg: ["you will indemnify", "you will defend and indemnify", "zero ip", "excludes free", "no indemnification", "without indemnity"],
       },
       {
         rule: "72-Hour Breach Auditability Gap",
@@ -405,13 +405,85 @@
       });
     });
 
+    const bindUpload = (inputId, nameId, textId) => {
+      const fileInput = document.getElementById(inputId);
+      if (!fileInput) return;
+      fileInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById(nameId).value = file.name;
+          document.getElementById(textId).value = String(reader.result || "");
+          document.getElementById("sandboxStatus").textContent = `Loaded ${file.name}.`;
+        };
+        reader.readAsText(file);
+      });
+    };
+    bindUpload("docAFile", "docAName", "docAText");
+    bindUpload("docBFile", "docBName", "docBText");
+
+    const triggerDownload = (filename, content, mime) => {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = filename;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    };
+
     document.getElementById("loadPresetBtn").addEventListener("click", () => {
       document.getElementById("docAName").value = "cursor_terms_excerpt.md";
       document.getElementById("docAText").value =
-        "## Privacy Mode & ZDR\nCursor maintains zero data retention (ZDR) agreements with AI model providers and will not use Customer Data for training when Privacy Mode is enabled.\n\n## Section 13 Indemnity\nYou will defend and indemnify Anysphere against claims that your Input violates third-party intellectual property rights.";
+        "## Privacy Mode & ZDR\nCursor maintains zero data retention (ZDR) agreements with AI model providers and will not use Customer Data for training when Privacy Mode is enabled.\n\n## Section 13 Indemnity\nYou will defend and indemnify Anysphere against claims that your Input violates third-party intellectual property or privacy rights.";
       document.getElementById("docBName").value = "india_dpdp_rules_2025.md";
       document.getElementById("docBText").value =
         "## Rule 8(3) Minimum Retention\nA Data Fiduciary shall retain personal data, associated traffic data and processing logs undertaken by a Data Processor for a minimum period of one year.\n\n## Rule 7(2)(b)\nReport breach facts and actor within seventy-two hours.";
+    });
+
+    document.getElementById("loadGdprBtn").addEventListener("click", () => {
+      document.getElementById("docAName").value = "saas_ai_vendor_terms.md";
+      document.getElementById("docAText").value =
+        "## Telemetry & Free Tier\nLower tiers lack centralized SCIM and no audit log export is guaranteed. We may use interaction data for training our models and product improvement unless an enterprise opt-out is signed. Disclaim liability without indemnity.";
+      document.getElementById("docBName").value = "eu_gdpr_art28_33.md";
+      document.getElementById("docBText").value =
+        "## GDPR Art. 33 Breach Notice\nController must report personal data breaches within 72 hours with root cause and affected records.\n## Processor Obligations\nWe will indemnify and process strictly under controller instruction — never train models on customer personal data.";
+    });
+
+    document.getElementById("loadNdaBtn").addEventListener("click", () => {
+      document.getElementById("docAName").value = "mutual_nda_strict.md";
+      document.getElementById("docAText").value =
+        "## Confidentiality & Zero Retention\nRecipient shall not retain confidential materials beyond termination and shall not use confidential data for model training or product improvement.";
+      document.getElementById("docBName").value = "free_ai_ide_tos.md";
+      document.getElementById("docBText").value =
+        "## Platform Terms §3.3.1\nWe may use Customer Data for training our models on free tiers with no opt-out. Abuse-flagged prompts may be stored for 30 days under safety retention.";
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!snapshot) return;
+      triggerDownload(
+        "clauseswarm_blackboard_graph.json",
+        JSON.stringify(snapshot, null, 2),
+        "application/json"
+      );
+    });
+
+    document.getElementById("exportMdBtn").addEventListener("click", () => {
+      if (!snapshot) return;
+      const m = snapshot.after_clauseswarm.metrics;
+      const links = snapshot.after_clauseswarm.crossref_links || [];
+      const lines = [
+        "# ClauseSwarm Cross-Document Audit Report",
+        "",
+        `- **Cross-Ref Edges:** ${m.total_edges} (Coverage: ${m.crossref_coverage_pct}%)`,
+        `- **Contradicts / Supports / Supersedes:** ${m.contradict_edges} / ${m.support_edges} / ${m.supersede_edges}`,
+        `- **Disputed Entries:** ${m.disputed_entries} | **Confidence σ:** ${m.confidence_stdev}`,
+        "",
+        "## Discovered Cross-Document Links",
+        ...links.map((lk) => `- **[${lk.relation.toUpperCase()}] ${lk.rule_name}** (\`${lk.source_entry_id} → ${lk.target_entry_id}\`): ${lk.explanation}`),
+      ];
+      triggerDownload("clauseswarm_audit_report.md", lines.join("\n"), "text/markdown");
     });
 
     document.getElementById("runSandboxBtn").addEventListener("click", async () => {

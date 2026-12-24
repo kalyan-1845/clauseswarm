@@ -36,17 +36,21 @@
 
   async function loadData() {
     const badge = document.getElementById("runtimeBadge");
-    try {
-      const apiRes = await fetch("/api/benchmark", { cache: "no-store" });
-      if (apiRes.ok) {
-        snapshot = await apiRes.json();
-        apiAvailable = true;
-        badge.textContent = "Live FastAPI Engine";
-        renderAll();
-        return;
+    const isLocalHost =
+      location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if (isLocalHost) {
+      try {
+        const apiRes = await fetch("/api/benchmark", { cache: "no-store" });
+        if (apiRes.ok) {
+          snapshot = await apiRes.json();
+          apiAvailable = true;
+          badge.textContent = "Live FastAPI Engine";
+          renderAll();
+          return;
+        }
+      } catch (_) {
+        // Fall back gracefully to verified static snapshot.
       }
-    } catch (_) {
-      // Fall back gracefully to verified static snapshot (GitHub Pages mode).
     }
     const res = await fetch("./data/benchmark_snapshot.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`Failed to load snapshot (${res.status})`);

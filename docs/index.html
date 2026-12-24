@@ -283,13 +283,13 @@
           <span class="pill pill-amber">src/swarm/blackboard.py:219</span>
           <h3>Unindexed Staged Contradiction Entries</h3>
           <p>Synthesized <code>CONFLICT:</code> entries were appended directly to <code>self.entries</code> without calling <code>self._index_entry(staged)</code>, breaking O(1) lookup consistency.</p>
-          <p class="fix-line"><strong>Fix:</strong> Patched in <code>irys_core/blackboard.py</code> and locked with unit test <code>test_staged_contradiction_entry_is_indexed</code>.</p>
+          <p class="fix-line"><strong>Fix:</strong> Patched in <code>irys_core/blackboard.py</code> and submitted upstream in <a href="https://github.com/dl1683/irys-stateful-swarms/pull/58" target="_blank" rel="noopener noreferrer" style="color:var(--sky)">PR #58</a> (45/45 upstream tests passing).</p>
         </article>
         <article class="glass-card patch-card">
           <span class="pill pill-emerald">src/swarm/models.py:181 / mcp_redesign.md</span>
           <h3>Missing <code>iteration_created</code> Serialization</h3>
           <p><code>Signal.to_dict()</code> dropped <code>iteration_created</code> during JSON snapshots, blocking faithful MCP state persistence and signal-aging audits.</p>
-          <p class="fix-line"><strong>Fix:</strong> Restored in <code>irys_core/models.py</code> and verified by <code>test_signal_to_dict_includes_iteration_created</code>.</p>
+          <p class="fix-line"><strong>Fix:</strong> Restored in <code>irys_core/models.py</code> and submitted upstream in <a href="https://github.com/dl1683/irys-stateful-swarms/pull/58" target="_blank" rel="noopener noreferrer" style="color:var(--sky)">PR #58</a>.</p>
         </article>
       </div>
     </section>
